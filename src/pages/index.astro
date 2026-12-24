@@ -90,7 +90,7 @@ const together = (text: string) => text.replace(/-(?=\d)/g, "-\u2060");
       </section>
 
       <section class="part research" id="research" data-stop data-name="Research" data-shape={data.projects[0].shape}>
-        <h2>Research</h2>
+        <h2>Selected projects</h2>
         <div class="cards" data-projects>
           {data.projects.map((p, i) => (
             <article class="card" id={slug("project", p.title)} data-card={p.shape}>

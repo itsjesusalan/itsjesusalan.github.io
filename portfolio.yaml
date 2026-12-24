@@ -44,12 +44,12 @@ projects:
       methods.
     tools: [PyTorch, Prototypical networks, EEG]
     url: https://doi.org/10.1016/j.bspc.2023.105154
-  - title: ScOPE
+  - title: SCoPE
     shape: molecule
     summary: >-
       Work in progress, not yet published. Predicts molecular properties without
       training or parameters, by comparing how well molecules compress together.
-      Tested on standard benchmarks (BBBP, HIV, BACE, ClinTox).
+      Tested on standard benchmarks (BBBP, BACE, ClinTox).
     tools: [Python, SMILES, Compression algorithms]
   - title: Multi-GPU segmentation
     shape: organ
@@ -58,14 +58,8 @@ projects:
       GPUs with automatic load balancing, the first implementation of its kind
       in the faculty.
     tools: [PyTorch, DDP, NCCL]
-  - title: CV classifier for recruitment
-    shape: documents
-    summary: >-
-      Built at Safran to match CVs against job descriptions with language
-      models, using OCR to validate the reference labels.
-    tools: [Python, LLMs, FastAPI, OCR]
 
-# "authors" lists the first names, separated by ";". The site adds "et al."
+  # "authors" lists the first names, separated by ";". The site adds "et al."
 publications:
   - title: A prototypical network for few-shot recognition of speech imagery data
     authors: "Hernández-Galván, A."
