@@ -1,20 +1,24 @@
 # Everything on the site comes from this file.
 
-name: Jesus Alan Hernandez Galvan
-headline: Biomedical engineer researching AI for brain signals, molecules and clinical care.
-location: Chihuahua, Mexico
+name: Jesus Alan Hernandez
+headline: Biomedical engineer and cognitive science student, curious about how minds and machines think.
+location: Rijeka, Croatia
 email: alanhernandezgalvan@icloud.com
 cv: resume-jesus_alan_hernandez_galvan.pdf
 
 about:
   - >-
-    I have worked in research labs in Mexico and Japan since 2018, on
-    brain-computer interfaces, molecular property prediction and medical AI,
-    and I have co-authored four publications.
+    I am a biomedical engineer from Chihuahua, Mexico, now studying for an MSc
+    in Cognitive Sciences at the University of Rijeka. I started out in health,
+    and it still matters to me. The questions I keep coming back to are how AI
+    models work, how the human mind works, and how the brain can inspire new
+    ways of computing.
   - >-
-    I have also taken that work outside the lab: as an innovation engineer at
-    Safran, and as co-founder of Biomedical Solutions Eonia, where I build
-    models and backends for healthcare.
+    Since 2018 I have worked in research labs in Mexico and Japan on
+    brain-computer interfaces, molecular property prediction and medical AI,
+    and I have co-authored four publications. I have also taken that work
+    outside the lab, as an innovation engineer at Safran and as co-founder of
+    Biomedical Solutions Eonia.
 
 languages:
   - Spanish, native
@@ -24,21 +28,14 @@ interests: [Photography, Hiking, Travel, Reading, Fitness, Animals]
 
 links:
   - { name: Google Scholar, url: "https://scholar.google.com/citations?user=CT72k44AAAAJ" }
-  - { name: GitHub, url: "https://github.com/unlikeghost" }
-  - { name: LinkedIn, url: "https://www.linkedin.com/in/jesusalanhernandezg/" }
+  - { name: GitHub, url: "https://github.com/itsjesusalan" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/itsjesusalan/" }
   - { name: ResearchGate, url: "https://www.researchgate.net/profile/Jesus-Hernandez-100" }
-  - { name: VSCO, url: "https://vsco.co/jesusalanhernandezg/gallery" }
+  - { name: VSCO, url: "https://vsco.co/itsjesusalan/gallery" }
 
 # "shape" is what the points draw next to each project:
 # brain, molecule, prototypes, organ or documents.
 projects:
-  - title: ScOPE
-    shape: molecule
-    summary: >-
-      Predicts molecular properties without training or parameters. It compares
-      molecules by how well they compress together, and performs competitively
-      on standard benchmarks (BBBP, HIV, BACE, ClinTox).
-    tools: [Python, SMILES, Compression algorithms]
   - title: Imagined speech from EEG
     shape: prototypes
     summary: >-
@@ -47,12 +44,19 @@ projects:
       methods.
     tools: [PyTorch, Prototypical networks, EEG]
     url: https://doi.org/10.1016/j.bspc.2023.105154
+  - title: ScOPE
+    shape: molecule
+    summary: >-
+      Work in progress, not yet published. Predicts molecular properties without
+      training or parameters, by comparing how well molecules compress together.
+      Tested on standard benchmarks (BBBP, HIV, BACE, ClinTox).
+    tools: [Python, SMILES, Compression algorithms]
   - title: Multi-GPU segmentation
     shape: organ
     summary: >-
-      My thesis: medical image segmentation trained across several GPUs with
-      automatic load balancing, the first implementation of its kind in the
-      faculty.
+      My undergraduate thesis: medical image segmentation trained across several
+      GPUs with automatic load balancing, the first implementation of its kind
+      in the faculty.
     tools: [PyTorch, DDP, NCCL]
   - title: CV classifier for recruitment
     shape: documents
@@ -102,16 +106,17 @@ experience:
     start: Oct 2023
     end: Present
     summary: >-
-      Lead the technical work of a healthcare startup: backends and APIs, and
-      models for disease prediction, image segmentation and clinical
-      classification.
+      A startup I co-founded with a friend. Together we built a task-management
+      platform, an online health-courses platform and software for client
+      companies, and I worked on backends, APIs and models for healthcare. On
+      hold during my MSc, with plans to return to it.
   - place: AI & Medical Computing Lab, UACH
     supervisor: Abimael Guzmán, PhD
     role: Research Assistant
     where: Mexico
     start: "2023"
     end: "2025"
-    summary: Conceived and developed ScOPE, and led the writing of its research article.
+    summary: Conceived and developed ScOPE, a project I am still working on.
   - place: Computer Vision Lab, UACH
     supervisor: Graciela Ramírez, PhD
     role: Undergraduate Researcher
@@ -143,6 +148,9 @@ experience:
       and fetal mortality risk model to production.
 
 education:
+  - degree: "MSc in Cognitive Sciences: Cognition and the Mind"
+    school: University of Rijeka, Croatia
+    dates: 2026 – Present
   - degree: Bachelor of Biomedical Engineering
     school: Universidad Autónoma de Chihuahua (UACH)
     dates: 2018 – 2024

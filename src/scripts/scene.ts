@@ -3,7 +3,8 @@
  * for each part of the page: a brain, a molecule, clusters, an organ, documents.
  * Any element with data-shape sets the shape while it is near the middle of
  * the screen; data-dim (0 to 1) sets how visible the points are, and data-narrow-dim does the
- * same on small screens, where the points sit behind the text.
+ * same on small screens, where the points sit behind the text. data-beside names
+ * the text column that the points must stay clear of on wide screens.
  */
 type Point = [x: number, y: number, z: number, tone: number];
 
@@ -209,6 +210,8 @@ export function startScene(canvas: HTMLCanvasElement, label: Element) {
   let height = 0;
   let dim = 1;
   let targetDim = 1;
+  let spot: { x: number; scale: number } | null = null; // where the points are drawn now
+  let targetSpot = { x: 0, scale: 0 };
   let [turn, , tilt] = poses.brain;
   let pointer = [0, 0];
   let lean = [0, 0];
@@ -240,6 +243,15 @@ export function startScene(canvas: HTMLCanvasElement, label: Element) {
     targetDim = Number((width <= 960 && panel.dataset.narrowDim) || panel.dataset.dim || 1);
     // The caption only matters where the points are the main picture
     label.parentElement!.style.visibility = targetDim < 0.4 ? "hidden" : "";
+    // Center the points in the space to the right of the text they accompany
+    const text = panel.dataset.beside && panel.querySelector(panel.dataset.beside);
+    const full = Math.min(width * 0.21, height * 0.36);
+    targetSpot = { x: width * 0.72, scale: full };
+    if (text) {
+      const left = text.getBoundingClientRect().right + 24;
+      const right = width - 56;
+      targetSpot = { x: (left + right) / 2, scale: Math.min(full, (right - left) / 2.9) };
+    }
     if (panel.dataset.shape !== shape) {
       shape = panel.dataset.shape!;
       label.textContent = NAMES[shape];
@@ -268,8 +280,12 @@ export function startScene(canvas: HTMLCanvasElement, label: Element) {
     lean = lean.map((l, i) => l + ((still ? 0 : pointer[i]) - l) * 0.05);
 
     const wide = width > 960;
-    const scale = wide ? Math.min(width * 0.21, height * 0.36) : Math.min(width * 0.34, height * 0.2);
-    const cx = wide ? width * 0.72 : width * 0.5;
+    spot ??= { ...targetSpot };
+    const slide = still ? 1 : 1 - Math.pow(0.92, step);
+    spot.x += (targetSpot.x - spot.x) * slide;
+    spot.scale += (targetSpot.scale - spot.scale) * slide;
+    const scale = wide ? spot.scale : Math.min(width * 0.34, height * 0.2);
+    const cx = wide ? spot.x : width * 0.5;
     const cy = wide ? height * 0.52 : height * 0.27;
     const angle = turn + lean[0] * 0.25;
     const pitch = tilt + lean[1] * 0.18;

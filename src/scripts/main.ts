@@ -193,7 +193,9 @@ const place = $("[data-place]");
 const dots = [...document.querySelectorAll<HTMLAnchorElement>(".dots a")];
 function locate() {
   const middle = innerHeight * 0.45;
-  const current = stops.filter((s) => s.getBoundingClientRect().top <= middle).pop() ?? stops[0];
+  // The last part is short, so its top never reaches the middle of the screen
+  const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
+  const current = atEnd ? stops[stops.length - 1] : stops.filter((s) => s.getBoundingClientRect().top <= middle).pop() ?? stops[0];
   place.textContent = current.dataset.name!;
   dots.forEach((d) => {
     if (d.hash === `#${current.id}`) d.setAttribute("aria-current", "true");
