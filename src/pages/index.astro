@@ -34,11 +34,16 @@ const together = (text: string) => text.replace(/-(?=\d)/g, "-\u2060");
     <meta property="og:description" content={data.headline} />
     <meta name="theme-color" content="#050607" />
     <script is:inline>
-      // Runs before the page shows, so the saved theme never flashes.
+
+      // Uses the saved theme or, on a first visit, the visitor's system theme.
+      let palette = null;
       try {
-        if (localStorage.getItem("palette") === "light") document.documentElement.dataset.palette = "light";
+        palette = localStorage.getItem("palette");
       } catch {}
+      document.documentElement.dataset.palette =
+      palette || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     </script>
+
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   </head>
