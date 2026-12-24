@@ -1,0 +1,57 @@
+---
+import { data, works } from "../lib/data";
+interface Props { sections: { id: string; name: string }[] }
+const { sections } = Astro.props;
+const themes = ["Dark", "Light"];
+const shortcuts = [
+  ["Ctrl K", "Search everything"],
+  ["J", "Next section"],
+  ["K", "Previous section"],
+  ["C", "Copy my email"],
+  ["B", "Copy all my papers as BibTeX"],
+  ...(data.cv ? [["D", "Download my CV"]] : []),
+  ["T", "Change the color theme"],
+  ["?", "Show these shortcuts"],
+];
+---
+
+<dialog id="menu" aria-label="Search">
+  <input type="text" id="menu-input" placeholder="Search papers, projects, sections" autocomplete="off" spellcheck="false"
+    role="combobox" aria-expanded="true" aria-controls="menu-list" aria-autocomplete="list" aria-label="Search" />
+  <ul id="menu-list" role="listbox" aria-label="Results">
+    <li role="option" id="opt-copy" data-action="copy"><span>Copy email address</span><kbd>C</kbd></li>
+    <li role="option" id="opt-bib" data-action="bib"><span>Copy all papers as BibTeX</span><kbd>B</kbd></li>
+    {data.cv && <li role="option" id="opt-cv" data-action="cv"><span>Download CV</span><kbd>D</kbd></li>}
+    {themes.map((t) => <li role="option" id={`opt-theme-${t}`} data-action="theme" data-theme={t}><span>{t} theme</span><small>Theme</small></li>)}
+    <li role="option" id="opt-help" data-action="help"><span>Keyboard shortcuts</span><kbd>?</kbd></li>
+    {sections.map((s) => <li role="option" id={`opt-${s.id}`} data-href={`#${s.id}`}><span>{s.name}</span><small>Section</small></li>)}
+    {works.map((w) => <li role="option" id={`opt-${w.id}`} data-href={`#${w.id}`}><span>{w.title}</span><small>{w.kind}</small></li>)}
+    {data.links.map((l) => <li role="option" id={`opt-${l.name.replace(/\W/g, "")}`} data-href={l.url}><span>{l.name}</span><small>Link</small></li>)}
+  </ul>
+  <p id="menu-empty" hidden>Nothing matches. Try a topic such as “EEG” or “sepsis”.</p>
+</dialog>
+
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Keyboard shortcuts</h2>
+  <dl>{shortcuts.map(([key, text]) => <div><dt><kbd>{key}</kbd></dt><dd>{text}</dd></div>)}</dl>
+  <form method="dialog"><button class="button">Close</button></form>
+</dialog>
+<p id="toast" role="status"></p>
+
+<style>
+  dialog { padding: 0; width: min(600px, calc(100vw - 32px)); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+  #menu { margin-top: 14vh; overflow: hidden; }
+  input { width: 100%; border: 0; border-bottom: 1px solid var(--rule); padding: 20px 22px; font: inherit; font-size: 18px; outline: none; color: inherit; background: var(--bg); }
+  ul { list-style: none; margin: 0; padding: 8px; max-height: min(420px, 52vh); overflow-y: auto; }
+  li { display: flex; gap: 20px; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 6px; cursor: pointer; line-height: 1.35; }
+  li[hidden] { display: none; }
+  li[aria-selected="true"] { background: var(--tint); }
+  small { font-size: 14px; color: var(--soft); flex: none; }
+  #menu-empty { margin: 0; padding: 22px; color: var(--soft); }
+  #help { padding: 30px; width: min(420px, calc(100vw - 32px)); }
+  #help h2 { font-size: 28px; margin: 0 0 18px; }
+  dl { margin: 0 0 24px; } dl div { display: flex; gap: 18px; align-items: center; padding: 7px 0; } dt { width: 72px; } dd { margin: 0; }
+  #toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 0; margin: 0; padding: 12px 20px; border-radius: 6px; background: var(--ink); color: var(--bg); z-index: 20; }
+  #toast:empty { display: none; }
+</style>

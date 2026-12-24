@@ -1,0 +1,171 @@
+# Everything on the site comes from this file.
+
+name: Jesus Alan Hernandez Galvan
+headline: Biomedical engineer researching AI for brain signals, molecules and clinical care.
+location: Chihuahua, Mexico
+email: alanhernandezgalvan@icloud.com
+cv: resume-jesus_alan_hernandez_galvan.pdf
+
+about:
+  - >-
+    I have worked in research labs in Mexico and Japan since 2018, on
+    brain-computer interfaces, molecular property prediction and medical AI,
+    and I have co-authored four publications.
+  - >-
+    I have also taken that work outside the lab: as an innovation engineer at
+    Safran, and as co-founder of Biomedical Solutions Eonia, where I build
+    models and backends for healthcare.
+
+languages:
+  - Spanish, native
+  - English, C1 (EF SET, 2025)
+
+interests: [Photography, Hiking, Travel, Reading, Fitness, Animals]
+
+links:
+  - { name: Google Scholar, url: "https://scholar.google.com/citations?user=CT72k44AAAAJ" }
+  - { name: GitHub, url: "https://github.com/unlikeghost" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/jesusalanhernandezg/" }
+  - { name: ResearchGate, url: "https://www.researchgate.net/profile/Jesus-Hernandez-100" }
+  - { name: VSCO, url: "https://vsco.co/jesusalanhernandezg/gallery" }
+
+# "shape" is what the points draw next to each project:
+# brain, molecule, prototypes, organ or documents.
+projects:
+  - title: ScOPE
+    shape: molecule
+    summary: >-
+      Predicts molecular properties without training or parameters. It compares
+      molecules by how well they compress together, and performs competitively
+      on standard benchmarks (BBBP, HIV, BACE, ClinTox).
+    tools: [Python, SMILES, Compression algorithms]
+  - title: Imagined speech from EEG
+    shape: prototypes
+    summary: >-
+      Recognizes imagined speech in people the model has never seen. Learning
+      from prototypes cut the data it needs by 90% compared with traditional
+      methods.
+    tools: [PyTorch, Prototypical networks, EEG]
+    url: https://doi.org/10.1016/j.bspc.2023.105154
+  - title: Multi-GPU segmentation
+    shape: organ
+    summary: >-
+      My thesis: medical image segmentation trained across several GPUs with
+      automatic load balancing, the first implementation of its kind in the
+      faculty.
+    tools: [PyTorch, DDP, NCCL]
+  - title: CV classifier for recruitment
+    shape: documents
+    summary: >-
+      Built at Safran to match CVs against job descriptions with language
+      models, using OCR to validate the reference labels.
+    tools: [Python, LLMs, FastAPI, OCR]
+
+# "authors" lists the first names, separated by ";". The site adds "et al."
+publications:
+  - title: A prototypical network for few-shot recognition of speech imagery data
+    authors: "Hernández-Galván, A."
+    venue: Biomedical Signal Processing and Control, 86
+    year: 2023
+    doi: 10.1016/j.bspc.2023.105154
+  - title: Validación de un modelo de inteligencia artificial para la predicción de la mortalidad del paciente con sepsis
+    authors: "Sierra Juárez, M. A.; Hernández-Galván, A."
+    venue: Medicina Interna de México, 40(3)
+    year: 2024
+    doi: 10.24245/mim.v40i3.9023
+  - title: Outcome classification model for Covid-19 patients using artificial intelligence
+    authors: "Saad-Manzanera, M. I.; Hernández-Galván, A."
+    venue: Salud Pública de México, 65(1)
+    year: 2023
+    doi: 10.21149/13547
+  - title: Imagined Speech Recognition in a Subject Independent Approach Using a Prototypical Network
+    authors: "Hernández-Galván, A."
+    venue: XLV Mexican Conference on Biomedical Engineering
+    type: inproceedings
+    year: 2022
+    doi: 10.1007/978-3-031-18256-3_4
+
+# Dates: "Mar 2024", "2021" or "Present".
+experience:
+  - place: Safran Engineering Services
+    role: Innovation Engineer
+    where: Mexico
+    start: Mar 2024
+    end: Jul 2025
+    summary: >-
+      Set up the infrastructure for a new innovation department across the
+      Americas, working with teams in France, India and Mexico. Presented
+      results to the CTO and CEO.
+  - place: Biomedical Solutions Eonia
+    role: Co-founder and Technical Lead
+    where: Mexico
+    start: Oct 2023
+    end: Present
+    summary: >-
+      Lead the technical work of a healthcare startup: backends and APIs, and
+      models for disease prediction, image segmentation and clinical
+      classification.
+  - place: AI & Medical Computing Lab, UACH
+    supervisor: Abimael Guzmán, PhD
+    role: Research Assistant
+    where: Mexico
+    start: "2023"
+    end: "2025"
+    summary: Conceived and developed ScOPE, and led the writing of its research article.
+  - place: Computer Vision Lab, UACH
+    supervisor: Graciela Ramírez, PhD
+    role: Undergraduate Researcher
+    where: Mexico
+    start: "2021"
+    end: "2023"
+    summary: >-
+      Developed subject-independent recognition of imagined speech from EEG,
+      published as first author.
+  - place: Mirai Innovation Research Institute
+    supervisor: Christian Peñaloza, PhD
+    role: Undergraduate Researcher
+    where: Osaka, Japan
+    url: https://www.mirai-innovation-lab.com/
+    start: "2020"
+    end: "2021"
+    summary: >-
+      Built a system that predicts disease from spoken symptoms, and a COVID-19
+      compliance app with face and mask detection. Contributed to neuromarketing
+      and robotic brain-computer interface projects.
+  - place: Computational Physical Chemistry Lab, UACH
+    supervisor: Javier Camarillo, PhD
+    role: Undergraduate Researcher
+    where: Mexico
+    start: "2018"
+    end: "2025"
+    summary: >-
+      Predicted drug interactions with random forests, and deployed a maternal
+      and fetal mortality risk model to production.
+
+education:
+  - degree: Bachelor of Biomedical Engineering
+    school: Universidad Autónoma de Chihuahua (UACH)
+    dates: 2018 – 2024
+    note: "Graduated with Special Mention. Thesis: Estrategias para la paralelización de modelos en entornos multi-GPU."
+
+talks:
+  - title: "Synergy: Biomedical Engineering and Artificial Intelligence"
+    venue: Coloquio de Ingeniería Biomédica IBERO, Puebla
+    year: 2023
+  - title: The Importance of Neuroscience in Biomedical Engineering
+    venue: Congreso de la Ingeniería Biomédica, Instituto Politécnico Nacional
+    year: 2023
+  - title: Imagined Speech Recognition Using Prototypical Networks
+    venue: Congreso Nacional de Ingeniería Biomédica, SOMIB
+    year: 2022
+
+# Remove the "#" below to show these, if they are still current.
+# leadership:
+#   - Vice President, SOMIB University Chapter
+#   - Member, IEEE
+
+skills:
+  Machine learning: [PyTorch, TensorFlow, Scikit-learn, NumPy, SciPy, Pandas]
+  Languages: [Python, C++, JavaScript, SQL]
+  Web: [FastAPI, React, Next.js, Node.js, SQLAlchemy]
+  Infrastructure: [Docker, NGINX, Git, PostgreSQL, MySQL, MongoDB]

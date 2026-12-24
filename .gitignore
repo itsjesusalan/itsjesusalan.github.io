@@ -1,0 +1,15 @@
+# Dependencias y archivos generados
+node_modules/
+dist/
+.astro/
+
+# Variables de entorno y claves
+.env*
+
+# Registros
+npm-debug.log*
+
+# Sistema y editor
+.DS_Store
+.vscode/
+.idea/
